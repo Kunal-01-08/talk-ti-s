@@ -1,0 +1,272 @@
+.page {
+  min-height: 100vh;
+  background: #f4f1eb;
+  color: #19191d;
+  font-family: var(--font-geist-sans);
+  padding: 32px;
+}
+
+.shell {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(25, 25, 29, 0.1);
+  padding-bottom: 20px;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.backLink {
+  border: 1px solid rgba(25, 25, 29, 0.12);
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: #ffffff;
+  color: #19191d;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.segmentedControl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(25, 25, 29, 0.12);
+  border-radius: 8px;
+  background: #ece8df;
+}
+
+.segment,
+.segmentActive {
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.segment {
+  background: transparent;
+  color: #62626b;
+}
+
+.segmentActive {
+  background: #ffffff;
+  color: #19191d;
+  box-shadow: 0 5px 18px rgba(25, 25, 29, 0.08);
+}
+
+.groupForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.searchBar {
+  display: grid;
+}
+
+.searchBar input,
+.groupForm input {
+  min-height: 50px;
+  border: 1px solid rgba(25, 25, 29, 0.12);
+  border-radius: 8px;
+  padding: 0 15px;
+  background: #ffffff;
+  color: #19191d;
+  font: inherit;
+  font-size: 15px;
+}
+
+.searchBar input:focus,
+.groupForm input:focus {
+  border-color: rgba(15, 118, 110, 0.42);
+  outline: 3px solid rgba(15, 118, 110, 0.12);
+}
+
+.groupForm button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: #19191d;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.groupForm button:disabled {
+  background: #c9c3b8;
+  cursor: not-allowed;
+}
+
+.selectedUsers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selectedUsers button {
+  min-height: 34px;
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: #e4f5ef;
+  color: #0f766e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.results {
+  display: grid;
+  gap: 10px;
+}
+
+.userRow {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(25, 25, 29, 0.1);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 850;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.userCopy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.userCopy strong,
+.userCopy span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userCopy strong {
+  font-size: 15px;
+}
+
+.userCopy span,
+.notice {
+  color: #70707a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.userRow button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #19191d;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.userRow button:disabled {
+  background: #c9c3b8;
+  cursor: not-allowed;
+}
+
+.error,
+.success {
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #e4f5ef;
+  color: #0f766e;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px;
+  }
+
+  .header,
+  .success,
+  .groupForm {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .groupForm {
+    grid-template-columns: 1fr;
+  }
+
+  .userRow {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .userRow button {
+    grid-column: 1 / -1;
+  }
+}
