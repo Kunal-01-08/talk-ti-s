@@ -2,7 +2,7 @@ const { createServer } = require("node:http");
 const { attachSocketServer } = require("./lib/socket-server.js");
 
 const port = Number.parseInt(process.env.PORT || "3001", 10);
-const hostname = process.env.HOSTNAME || "0.0.0.0";
+const hostname = process.env.SOCKET_HOSTNAME || "0.0.0.0";
 
 async function main() {
   const { prisma } = await import("./lib/prisma.js");
