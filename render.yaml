@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: talktis-socket
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate
+    startCommand: npm run socket
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SOCKET_TOKEN_SECRET
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: NEXTAUTH_SECRET
+        sync: false
+      - key: SOCKET_IO_CORS_ORIGIN
+        sync: false
