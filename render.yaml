@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: talktis-socket
+    name: talktis-chat
     runtime: node
     plan: free
-    buildCommand: npm ci && npx prisma generate
-    startCommand: npm run socket
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
     healthCheckPath: /health
     autoDeployTrigger: commit
     envVars:
@@ -20,5 +20,13 @@ services:
         sync: false
       - key: NEXTAUTH_SECRET
         sync: false
-      - key: SOCKET_IO_CORS_ORIGIN
+      - key: NEXTAUTH_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
         sync: false
