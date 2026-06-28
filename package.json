@@ -6,6 +6,7 @@
     "dev": "node server.js",
     "build": "next build",
     "start": "node server.js",
+    "socket": "node socket-server.js",
     "lint": "eslint"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
     "prisma": "^6.19.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "jose": "^6.2.3",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.8.3"
   },
