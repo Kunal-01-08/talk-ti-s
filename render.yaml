@@ -3,8 +3,8 @@ services:
     name: talktis-socket
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
-    startCommand: npm run start
+    buildCommand: npm ci && npx prisma generate
+    startCommand: npm run socket
     healthCheckPath: /health
     autoDeployTrigger: commit
     envVars:
@@ -16,17 +16,5 @@ services:
         sync: false
       - key: SOCKET_TOKEN_SECRET
         sync: false
-      - key: AUTH_SECRET
-        sync: false
-      - key: NEXTAUTH_SECRET
-        sync: false
-      - key: NEXTAUTH_URL
-        value: https://talktis-socket.onrender.com
-      - key: GOOGLE_CLIENT_ID
-        sync: false
-      - key: GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: GITHUB_CLIENT_ID
-        sync: false
-      - key: GITHUB_CLIENT_SECRET
+      - key: SOCKET_IO_CORS_ORIGIN
         sync: false
