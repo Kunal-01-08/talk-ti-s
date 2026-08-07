@@ -363,6 +363,10 @@
   gap: 14px;
 }
 
+.mobileBackButton {
+  display: none;
+}
+
 .chatAvatar {
   width: 48px;
   height: 48px;
@@ -522,6 +526,35 @@
 
   .chatPane {
     display: none;
+  }
+
+  .mobileChatOpen {
+    grid-template-columns: 1fr;
+  }
+
+  .mobileChatOpen .onlineStrip,
+  .mobileChatOpen .connectionPane {
+    display: none;
+  }
+
+  .mobileChatOpen .chatPane {
+    display: grid;
+  }
+
+  .mobileBackButton {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(25, 25, 29, 0.12);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #19191d;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
   }
 }
 

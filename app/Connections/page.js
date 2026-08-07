@@ -49,6 +49,7 @@ export default function ConnectionsPage() {
   const [draftMessage, setDraftMessage] = useState("");
   const [messageError, setMessageError] = useState("");
   const [selectedConversationId, setSelectedConversationId] = useState("");
+  const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
   const selectedConversationIdRef = useRef("");
   const isAuthenticated = Boolean(session?.user?.id);
   const displayedSocketStatus =
@@ -346,6 +347,7 @@ export default function ConnectionsPage() {
   function handleSelectConnection(connectionId) {
     setSelectedConversationId(connectionId);
     setMessageError("");
+    setIsMobileChatOpen(true);
   }
 
   function handleMessageSubmit(event) {
@@ -435,7 +437,11 @@ export default function ConnectionsPage() {
   }, [isAuthenticated, selectedConnection, selectedConversationId, session?.user?.id]);
 
   return (
-    <main className={styles.workspace}>
+    <main
+      className={`${styles.workspace} ${
+        isMobileChatOpen ? styles.mobileChatOpen : ""
+      }`}
+    >
       <aside className={styles.onlineStrip} aria-label="Online users">
         <div className={styles.brandBadge}>Tt</div>
         <div className={styles.onlineList}>
@@ -500,6 +506,7 @@ export default function ConnectionsPage() {
               onClick={() => {
                 setConnectionType("direct");
                 setSelectedConversationId(directConnections[0]?.id || "");
+                setIsMobileChatOpen(false);
               }}
             >
               Direct
@@ -516,6 +523,7 @@ export default function ConnectionsPage() {
               onClick={() => {
                 setConnectionType("group");
                 setSelectedConversationId(groupConnections[0]?.id || "");
+                setIsMobileChatOpen(false);
               }}
             >
               Group
@@ -573,6 +581,14 @@ export default function ConnectionsPage() {
       <section className={styles.chatPane} aria-label="Chat window">
         <header className={styles.chatHeader}>
           <div className={styles.chatIdentity}>
+            <button
+              aria-label="Back to connections"
+              className={styles.mobileBackButton}
+              onClick={() => setIsMobileChatOpen(false)}
+              type="button"
+            >
+              ←
+            </button>
             <div className={styles.chatAvatar} aria-hidden="true">
               {selectedConnection?.name?.charAt(0) || "T"}
             </div>
