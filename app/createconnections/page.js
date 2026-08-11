@@ -154,9 +154,15 @@ export default function CreateConnectionsPage() {
             <p className={styles.eyebrow}>Connections</p>
             <h1>Create {connectionType === "direct" ? "connection" : "group"}</h1>
           </div>
-          <Link className={styles.backLink} href="/Connections">
-            Inbox
-          </Link>
+          {isAuthenticated ? (
+            <Link className={styles.backLink} href="/Connections">
+              Inbox
+            </Link>
+          ) : (
+            <Link className={styles.backLink} href="/">
+              Sign up
+            </Link>
+          )}
         </header>
 
         <div

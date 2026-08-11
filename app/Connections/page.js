@@ -472,12 +472,18 @@ export default function ConnectionsPage() {
               <h1>Inbox</h1>
             </div>
             <div className={styles.connectionActions}>
-              <Link
-                className={styles.createConnectionLink}
-                href="/createconnections"
-              >
-                Create
-              </Link>
+              {isAuthenticated ? (
+                <Link
+                  className={styles.createConnectionLink}
+                  href="/createconnections"
+                >
+                  Create
+                </Link>
+              ) : (
+                <Link className={styles.createConnectionLink} href="/">
+                  Sign up
+                </Link>
+              )}
               <div className={`${styles.socketStatus} ${socketStatusClass}`}>
                 <span className={styles.socketStatusDot} aria-hidden="true" />
                 {displayedSocketStatus}
